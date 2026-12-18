@@ -8,15 +8,15 @@
 
 The **Piloterr Idealo Scraper API** lets you extract public data from Idealo as **clean, structured JSON** — no proxies, headless browsers or HTML parsing to maintain. Endpoints available in production:
 
-- **Idealo Product API** — Get an Idealo product from Spain, France, or Germany.
-- **Idealo Search API** — Search Idealo Spain, France, and Germany.
+- **Idealo Product API** — Idealo product API: get an Idealo product from Spain, France or Germany by URL or id, with shop offers, shipping fees, price range, rating and specs.
+- **Idealo Search API** — Search Idealo Spain, France and Germany by keyword or URL: lowest price in EUR, shipping, offer count, rating, top shop and pagination.
 
 Use it for price monitoring, assortment tracking, competitor analysis, product research or catalog enrichment.
 
 | Endpoint | Path | Credits | What you get |
 |---|---|---|---|
-| [Idealo Product API](#idealo-product-api) | `/v2/idealo/product` | 300 | Get an Idealo product from Spain, France, or Germany. URL or product id. Offers, shipping, specs, and images via WebUnlocker (300 credits). |
-| [Idealo Search API](#idealo-search-api) | `/v2/idealo/search` | 300 | Search Idealo Spain, France, and Germany. Keyword or search URL. Prices, shipping, ratings, and pagination via WebUnlocker (300 credits). |
+| [Idealo Product API](#idealo-product-api) | `/v2/idealo/product` | 300 | Idealo product API |
+| [Idealo Search API](#idealo-search-api) | `/v2/idealo/search` | 300 | Search Idealo Spain, France and Germany by keyword or URL |
 
 ## Table of contents
 
@@ -47,7 +47,7 @@ pip install requests        # Python
 
 ## Idealo Product API
 
-Get an Idealo product from Spain, France, or Germany. URL or product id. Offers, shipping, specs, and images via WebUnlocker (300 credits).
+Idealo product API: get an Idealo product from Spain, France or Germany by URL or id, with shop offers, shipping fees, price range, rating and specs.
 
 `GET | POST https://api.piloterr.com/v2/idealo/product` · **300 credits per request** · [Full reference](https://app.piloterr.com/openapi)
 
@@ -253,7 +253,7 @@ Example response from the API reference, abridged — real values depend on the 
 
 ## Idealo Search API
 
-Search Idealo Spain, France, and Germany. Keyword or search URL. Prices, shipping, ratings, and pagination via WebUnlocker (300 credits).
+Search Idealo Spain, France and Germany by keyword or URL: lowest price in EUR, shipping, offer count, rating, top shop and pagination.
 
 `GET | POST https://api.piloterr.com/v2/idealo/search` · **300 credits per request** · [Full reference](https://app.piloterr.com/openapi)
 
