@@ -15,7 +15,7 @@ import (
 
 func main() {
 	params := url.Values{}
-	params.Set("query", "maison")
+	params.Set("query", "https://www.idealo.fr/prechcat.html?q=asics")
 
 	req, _ := http.NewRequest("GET", "https://api.piloterr.com/v2/idealo/search?"+params.Encode(), nil)
 	req.Header.Set("x-api-key", os.Getenv("PILOTERR_API_KEY"))

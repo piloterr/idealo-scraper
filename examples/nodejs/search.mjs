@@ -2,7 +2,7 @@
 // Usage: PILOTERR_API_KEY=your-key node search.mjs
 
 const params = new URLSearchParams({
-  "query": "maison",
+  "query": "https://www.idealo.fr/prechcat.html?q=asics",
 });
 
 const response = await fetch(`https://api.piloterr.com/v2/idealo/search?${params}`, {

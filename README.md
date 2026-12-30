@@ -1,22 +1,22 @@
 <p align="center">
-  <a href="https://www.piloterr.com"><img src="images/banner.png" alt="Idealo Scraper API by Piloterr – scrape Idealo data as JSON" width="100%"></a>
+  <a href="https://www.piloterr.com?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=idealo-scraper"><img src="images/banner.png" alt="Idealo Scraper API by Piloterr – scrape Idealo data as JSON" width="100%"></a>
 </p>
 
 # Idealo Scraper API
 
-[![Discord](https://img.shields.io/badge/Discord-Join%20the%20community-5865F2?logo=discord&logoColor=white)](https://discord.gg/CFj3ph8aHU) [![Get API key](https://img.shields.io/badge/Piloterr-Get%20a%20free%20API%20key-111827)](https://app.piloterr.com) [![API docs](https://img.shields.io/badge/Docs-OpenAPI-0EA5E9)](https://app.piloterr.com/openapi) [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+[![Discord](https://img.shields.io/badge/Discord-Join%20the%20community-5865F2?logo=discord&logoColor=white)](https://discord.gg/CFj3ph8aHU) [![Get API key](https://img.shields.io/badge/Piloterr-Get%20a%20free%20API%20key-111827)](https://app.piloterr.com/register?utm_source=github&utm_medium=referral&utm_campaign=idealo-scraper) [![API docs](https://img.shields.io/badge/Docs-OpenAPI-0EA5E9)](https://app.piloterr.com/openapi) [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
 The **Piloterr Idealo Scraper API** lets you extract public data from Idealo as **clean, structured JSON** — no proxies, headless browsers or HTML parsing to maintain. Endpoints available in production:
 
-- **Idealo Product API** — Idealo product API: get an Idealo product from Spain, France or Germany by URL or id, with shop offers, shipping fees, price range, rating and specs.
-- **Idealo Search API** — Search Idealo Spain, France and Germany by keyword or URL: lowest price in EUR, shipping, offer count, rating, top shop and pagination.
+- **Idealo Product API** — Get an Idealo product from Spain, France or Germany by URL or id: price range, shop offers, shipping fees, rating, images and technical specs.
+- **Idealo Search API** — Search Idealo in Spain, France or Germany by keyword or URL: products with lowest price, shipping, offer count, rating, top shop and pagination.
 
 Use it for price monitoring, assortment tracking, competitor analysis, product research or catalog enrichment.
 
 | Endpoint | Path | Credits | What you get |
 |---|---|---|---|
-| [Idealo Product API](#idealo-product-api) | `/v2/idealo/product` | 300 | Idealo product API |
-| [Idealo Search API](#idealo-search-api) | `/v2/idealo/search` | 300 | Search Idealo Spain, France and Germany by keyword or URL |
+| [Idealo Product API](#idealo-product-api) | `/v2/idealo/product` | 300 | Get an Idealo product from Spain, France or Germany by URL or id |
+| [Idealo Search API](#idealo-search-api) | `/v2/idealo/search` | 300 | Search Idealo in Spain, France or Germany by keyword or URL |
 
 ## Table of contents
 
@@ -33,7 +33,7 @@ Use it for price monitoring, assortment tracking, competitor analysis, product r
 
 ## How it works
 
-1. **Create a free Piloterr account** and copy your API key from the [dashboard](https://app.piloterr.com).
+1. **Create a free Piloterr account** and copy your API key from the [dashboard](https://app.piloterr.com/register?utm_source=github&utm_medium=referral&utm_campaign=idealo-scraper).
 2. **Send a `GET` (or `POST`) request** to `https://api.piloterr.com/v2/...` with the header `x-api-key: YOUR_API_KEY`.
 3. **Receive structured JSON** — Piloterr handles rendering, proxies, retries and parsing.
 
@@ -47,7 +47,7 @@ pip install requests        # Python
 
 ## Idealo Product API
 
-Idealo product API: get an Idealo product from Spain, France or Germany by URL or id, with shop offers, shipping fees, price range, rating and specs.
+Get an Idealo product from Spain, France or Germany by URL or id: price range, shop offers, shipping fees, rating, images and technical specs.
 
 `GET | POST https://api.piloterr.com/v2/idealo/product` · **300 credits per request** · [Full reference](https://app.piloterr.com/openapi)
 
@@ -55,8 +55,8 @@ Idealo product API: get an Idealo product from Spain, France or Germany by URL o
 
 | Parameter | Type | Required | Description |
 |---|---|---|---|
-| `query` | string | ✅ | Full Idealo product URL, or a numeric product id. |
-| `country` | string | — | Region when `query` is a numeric product id. |
+| `query` | string | ✅ | Product URL on idealo.es (/precios/), idealo.fr (/prix/) or idealo.de (/preisvergleich/OffersOfProduct/), or a numeric product id. |
+| `country` | string | — | Site used when query is a numeric id: es (default), fr or de. Ignored when query is a URL; another value with an id returns 400. |
 
 ### Python example
 
@@ -225,16 +225,16 @@ Example response from the API reference, abridged — real values depend on the 
 
 | Field | Type | Description |
 |---|---|---|
-| `id` | string |  |
-| `sku` | string |  |
-| `url` | string |  |
-| `brand` | string |  |
-| `price` | object |  |
+| `id` | string | Idealo product id, taken from the product URL. |
+| `sku` | string | SKU published in the structured data of the page. |
+| `url` | string | URL of the product page. |
+| `brand` | string | Brand of the product. |
+| `price` | object | Price range: min, max, currency and offer_count, the number of offers Idealo counts. |
 | `price.max` | number |  |
 | `price.min` | integer |  |
 | `price.currency` | string |  |
 | `price.offer_count` | integer |  |
-| `specs` | object |  |
+| `specs` | object | Technical characteristics as label and value pairs, in the language of the site. |
 | `specs.Drop` | string |  |
 | `specs.Para` | string |  |
 | `specs.Serie` | string |  |
@@ -253,7 +253,7 @@ Example response from the API reference, abridged — real values depend on the 
 
 ## Idealo Search API
 
-Search Idealo Spain, France and Germany by keyword or URL: lowest price in EUR, shipping, offer count, rating, top shop and pagination.
+Search Idealo in Spain, France or Germany by keyword or URL: products with lowest price, shipping, offer count, rating, top shop and pagination.
 
 `GET | POST https://api.piloterr.com/v2/idealo/search` · **300 credits per request** · [Full reference](https://app.piloterr.com/openapi)
 
@@ -261,9 +261,9 @@ Search Idealo Spain, France and Germany by keyword or URL: lowest price in EUR, 
 
 | Parameter | Type | Required | Description |
 |---|---|---|---|
-| `query` | string | ✅ | Keyword or full Idealo search URL for Spain, France, or Germany. |
-| `country` | string | — | Region when `query` is a keyword. |
-| `page` | number | — | Search page. `2` appends `?page=2`. |
+| `query` | string | ✅ | Keyword, or full search URL on idealo.es, idealo.fr or idealo.de. A product URL is refused. |
+| `country` | string | — | Site searched with a keyword: es (default), fr or de. Ignored when query is a URL; another value with a keyword returns 400. |
+| `page` | number | — | Result page, starting at 1. |
 
 ### Python example
 
@@ -276,7 +276,7 @@ response = requests.get(
     "https://api.piloterr.com/v2/idealo/search",
     headers={"x-api-key": os.environ["PILOTERR_API_KEY"]},
     params={
-        "query": "maison",
+        "query": "https://www.idealo.fr/prechcat.html?q=asics",
     },
     timeout=120,
 )
@@ -315,7 +315,7 @@ type IdealoSearch = {
 };
 
 const params = new URLSearchParams({
-  "query": "maison",
+  "query": "https://www.idealo.fr/prechcat.html?q=asics",
 });
 
 const response = await fetch(`https://api.piloterr.com/v2/idealo/search?${params}`, {
@@ -336,7 +336,7 @@ POST https://api.piloterr.com/v2/idealo/search
 x-api-key: YOUR_API_KEY
 Content-Type: application/json
 
-{"query": "maison"}
+{"query": "https://www.idealo.fr/prechcat.html?q=asics"}
 ```
 </details>
 
@@ -398,7 +398,7 @@ Example response from the API reference, abridged — real values depend on the 
 
 | Field | Type | Description |
 |---|---|---|
-| `results[]` | object[] |  |
+| `results[]` | object[] | Products of the page: id, title, url, price, currency, shipping, offer_count, image, rating (out of 5), review_count, shop_name, characteristics and category_id |
 | `results[].id` | string |  |
 | `results[].url` | string |  |
 | `results[].image` | string |  |
@@ -412,7 +412,7 @@ Example response from the API reference, abridged — real values depend on the 
 | `results[].offer_count` | integer |  |
 | `results[].review_count` | integer |  |
 | `results[].characteristics` | string[] |  |
-| `pagination` | object |  |
+| `pagination` | object | page, per_page, total_results, total_pages and next, the URL of the following page or null. |
 | `pagination.next` | string |  |
 | `pagination.page` | integer |  |
 | `pagination.per_page` | integer |  |
@@ -446,7 +446,7 @@ Ready-to-run examples live in the [`examples/`](examples) folder. Each one reads
 - **No infrastructure** — no proxies, headless browsers or CAPTCHA solving to run yourself.
 - **Structured JSON** — stable, documented fields instead of brittle HTML selectors.
 - **Pay per request** — transparent credit cost per endpoint, failed requests are retried for you.
-- **One API key, hundreds of sources** — Idealo plus many other e-commerce, search and company data endpoints in the [Piloterr library](https://www.piloterr.com/library).
+- **One API key, hundreds of sources** — Idealo plus many other e-commerce, search and company data endpoints in the [Piloterr library](https://www.piloterr.com/library?utm_source=github&utm_medium=referral&utm_campaign=idealo-scraper).
 - **Any language** — plain HTTPS + JSON, with examples for Python, TypeScript, cURL, PHP, C#, Go, Java, Ruby and Node.js.
 - **Run it over a list** — [Piloterr Dataflow](https://github.com/piloterr/dataflow) calls this API for every row of a CSV or a list, once or on a schedule, and returns the results as a file, an alert or a webhook.
 
@@ -462,7 +462,7 @@ No. Piloterr handles rendering, proxy rotation and retries on its side. You only
 
 ### How much does a request cost?
 
-Credits per call: `/v2/idealo/product` **300**, `/v2/idealo/search` **300**. See the [Piloterr website](https://www.piloterr.com) for plans.
+Credits per call: `/v2/idealo/product` **300**, `/v2/idealo/search` **300**. See the [Piloterr website](https://www.piloterr.com?utm_source=github&utm_medium=referral&utm_campaign=idealo-scraper) for plans.
 
 ### What data does the Idealo API return?
 
@@ -509,20 +509,20 @@ Use Piloterr from your own language with a typed client:
 ## Support
 
 - 💬 Join the [Piloterr Discord](https://discord.gg/CFj3ph8aHU) to ask questions and share what you build.
-- 📚 Browse the [API reference (OpenAPI)](https://app.piloterr.com/openapi) and the [Piloterr library](https://www.piloterr.com/library).
-- 🔑 [Get your API key](https://app.piloterr.com).
+- 📚 Browse the [API reference (OpenAPI)](https://app.piloterr.com/openapi) and the [Piloterr library](https://www.piloterr.com/library?utm_source=github&utm_medium=referral&utm_campaign=idealo-scraper).
+- 🔑 [Get your API key](https://app.piloterr.com/register?utm_source=github&utm_medium=referral&utm_campaign=idealo-scraper).
 
 ---
 
 <p align="center">
-  <a href="https://www.piloterr.com">
+  <a href="https://www.piloterr.com?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=idealo-scraper">
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset="images/logo-dark.svg">
       <img src="images/logo.svg" alt="Piloterr" height="32">
     </picture>
   </a>
   <br>
-  <sub>Built by <a href="https://www.piloterr.com">Piloterr</a> — web scraping APIs for e-commerce, search, real estate and more, one API key.</sub>
+  <sub>Built by <a href="https://www.piloterr.com?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=idealo-scraper">Piloterr</a> — web scraping APIs for e-commerce, search, real estate and more, one API key.</sub>
 </p>
 
 <sub>Idealo is a trademark of its respective owner. This repository is not affiliated with or endorsed by Idealo. Examples are released under the MIT license.</sub>

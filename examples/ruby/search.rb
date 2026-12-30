@@ -5,7 +5,7 @@ require "net/http"
 require "uri"
 
 uri = URI("https://api.piloterr.com/v2/idealo/search")
-uri.query = URI.encode_www_form('query' => 'maison')
+uri.query = URI.encode_www_form('query' => 'https://www.idealo.fr/prechcat.html?q=asics')
 
 request = Net::HTTP::Get.new(uri)
 request["x-api-key"] = ENV.fetch("PILOTERR_API_KEY")

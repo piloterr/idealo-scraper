@@ -14,7 +14,7 @@ public class SearchExample {
     }
 
     public static void main(String[] args) throws Exception {
-        String query = "query=" + enc("maison");
+        String query = "query=" + enc("https://www.idealo.fr/prechcat.html?q=asics");
 
         HttpRequest request = HttpRequest.newBuilder()
             .uri(URI.create("https://api.piloterr.com/v2/idealo/search?" + query))
